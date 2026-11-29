@@ -1,5 +1,5 @@
 # Keeps the GitHub Actions used by the deploy workflow up to date, and the
-# one development dependency (sharp, used only by ).
+# one development dependency (sharp, used only by `npm run photos`).
 # The site itself has no dependencies to track.
 version: 2
 updates:
