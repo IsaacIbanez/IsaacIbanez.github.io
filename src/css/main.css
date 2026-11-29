@@ -7,7 +7,7 @@
    03  Utilities
    04  Shell prompt and cursor
    05  Status bar (tmux-style navigation)
-   06  Hero
+   06  Hero and 3D scene
    07  Section layout
    08  Entries, timeline and lists
    09  Detection frame and award pill
@@ -532,6 +532,64 @@ main:focus {
   text-underline-offset: 0.25em;
 }
 
+/* The 3D scene is a fixed layer behind the page. Sections with their own
+   background (cards, the gallery) cover it; everything else lets it show
+   through. It stays invisible until scene.js has WebGL running. */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.scene.is-on {
+  opacity: 1;
+}
+
+.scene__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The detection frame around the cloud, with its label on the top edge.
+   scene.js moves and sizes it; it is only shown on wide screens. */
+.scene > .scene__hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  opacity: 0;
+}
+
+.scene__hud.bbox::before {
+  --bracket: 14px;
+  --weight: 1px;
+}
+
+.scene__label {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin: 0 0 0.5rem;
+  font: 500 var(--step--1) / 1 var(--mono);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.scene__count {
+  margin-left: 1ch;
+  color: var(--muted);
+}
+
+@media (min-width: 60rem) {
+  .scene > .scene__hud {
+    display: block;
+  }
+}
+
 /* 07  Section layout ------------------------------------------------------ */
 
 .section {
@@ -994,6 +1052,37 @@ main:focus {
   min-width: 0;
 }
 
+/* Project steps. While the 3D scene runs, wide screens show one project
+   per scroll step: the card takes one side and leaves the other to that
+   project's formation. Sides alternate. Without the scene (no JavaScript,
+   no WebGL, or `scene.enabled: false`) the grid above is used as is. */
+@media screen and (min-width: 64rem) {
+  .js:not(.no-scene) [data-steps] > .project--featured {
+    width: 57%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .js:not(.no-scene) [data-steps] > .project-grid {
+    display: block;
+    margin-top: 0;
+  }
+
+  .js:not(.no-scene) [data-steps] .project-grid__item {
+    align-items: center;
+    min-height: 82vh;
+  }
+
+  .js:not(.no-scene) [data-steps] .project-grid__item:nth-child(odd) {
+    justify-content: flex-end;
+  }
+
+  .js:not(.no-scene) [data-steps] .project-grid__item > .project {
+    flex: none;
+    width: 52%;
+    padding: 2rem;
+  }
+}
+
 /* Before/after comparison */
 .bench {
   margin: 1.25rem 0 0;
@@ -1073,6 +1162,12 @@ main:focus {
   list-style: none;
   columns: 1;
   column-gap: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.gallery__rights {
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  font: 500 var(--step--1) / 1.6 var(--mono);
+  color: var(--muted);
 }
 
 @media (min-width: 36rem) {
@@ -1389,6 +1484,10 @@ main:focus {
     }
   }
 
+  .scene {
+    transition: opacity 1.4s ease;
+  }
+
   /* Hero session. Steps wait hidden (keeping their space) until main.js
      types their command. */
   .js [data-terminal]:not(.is-done) [data-step]:not(.is-active):not(.is-typed),
@@ -1507,6 +1606,7 @@ main:focus {
   }
 
   .tmux,
+  .scene,
   .skip-link,
   .lightbox,
   .copy,

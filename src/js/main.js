@@ -239,11 +239,9 @@
       caption.textContent = link.dataset.caption || "";
       location.textContent = link.dataset.location || "";
       counter.textContent = String(index + 1);
-      // Warm the cache for the neighbours so stepping feels instant.
-      for (const offset of [1, -1]) {
-        const neighbour = photos[(index + offset + photos.length) % photos.length];
-        new Image().src = neighbour.href;
-      }
+      // Warm the cache for the next photo so stepping forward feels instant.
+      // Only one: the viewer opens full-resolution files.
+      new Image().src = photos[(index + 1) % photos.length].href;
     };
 
     photos.forEach((link, i) => {

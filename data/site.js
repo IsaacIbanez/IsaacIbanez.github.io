@@ -42,8 +42,10 @@ export default {
     lastName: "Ibáñez Millán",
     // Rendered as "Computer Engineering Student | Cybersecurity".
     headline: ["Computer Engineering Student", "Cybersecurity"],
-    // The shell prompt used across the page: isaac@htb:~$
-    prompt: { user: "isaac", host: "htb" },
+    // Handle. It is the user of the shell prompt and the monogram of the 3D scene.
+    handle: "IV",
+    // The shell prompt used across the page: iv@htb:~$
+    prompt: { user: "iv", host: "htb" },
     // Shown in the status bar as a live local clock.
     city: "Lleida",
     timezone: "Europe/Madrid",
@@ -75,6 +77,29 @@ export default {
       copy: true,
     },
   ],
+
+  /* ----------------------------------------------------------------------
+   * 3D scene
+   * A cloud of dots behind the page that takes one shape per section. It is
+   * generated in the browser (src/js/scene.js): no models, no images.
+   * `shapes` maps a section id to a formation. A section left out of the
+   * map shows no cloud. Projects are the exception: each one names its own
+   * formation with `shape`, and on wide screens gets a scroll step to itself.
+   * Available: iv, network, cap, stack, tire, car, page, keypad, equation,
+   * lens, lattice, lock, plane. Set `enabled: false` to remove the scene.
+   * -------------------------------------------------------------------- */
+  scene: {
+    enabled: true,
+    shapes: {
+      top: "iv",
+      about: "network",
+      education: "cap",
+      experience: "stack",
+      skills: "lattice",
+      certifications: "lock",
+      contact: "plane",
+    },
+  },
 
   /* ----------------------------------------------------------------------
    * Hero
@@ -165,7 +190,7 @@ export default {
    * Projects
    * The first item with `featured: true` gets the large card. Optional
    * fields: award, awardTone ("primary" | "secondary"), context, highlights,
-   * team, repo, figure ("tread-scan"), benchmark.
+   * team, repo, figure ("tread-scan"), benchmark, shape (its 3D formation).
    * -------------------------------------------------------------------- */
   projects: {
     nav: "projects",
@@ -175,6 +200,7 @@ export default {
         id: "rodi-vision",
         name: "Rodi Vision",
         featured: true,
+        shape: "car",
         award: "1st place — HackEPS 2026",
         summary:
           "Local-first mobile web app for workshop reception that inspects tires and bodywork in a few minutes. It won first prize in the Rodi Motor Services challenge at HackEPS 2026, organized by LleidaHack at the Universitat de Lleida.",
@@ -206,6 +232,7 @@ export default {
       {
         id: "seesay",
         name: "SeeSay",
+        shape: "page",
         context: "LauzHack 2026 at EPFL, Lausanne. 24-hour hackathon.",
         summary:
           "An assistant that makes physical documents interactive. It scans the page with OCR, follows where your finger points in real time and explains that clause with Claude Haiku. A concurrent Go backend orchestrates capture, reading and explanation. Built against challenges from IMC, Logitech and AXA.",
@@ -221,6 +248,7 @@ export default {
       {
         id: "gopincracker",
         name: "gopincracker",
+        shape: "keypad",
         context: "Built while working through the Hack The Box Brute Force Attacks module.",
         summary:
           "Concurrent Go CLI that stress-tests and brute-forces 4-digit PIN authentication endpoints. It takes the target as an argument, evaluates every response in real time to spot the successful token, and handles rate limits gracefully.",
@@ -241,6 +269,7 @@ export default {
       {
         id: "nerdle-solver",
         name: "AI Nerdle Solver",
+        shape: "equation",
         award: "Special Mention — Universitat de Lleida",
         awardTone: "secondary",
         summary:
@@ -260,6 +289,8 @@ export default {
     title: "Photography",
     intro:
       "Away from the terminal I am an amateur photographer. This is a small selection, updated from time to time.",
+    // Shown under the gallery and embedded in every photo by `npm run photos`.
+    rights: "© Isaac Ibáñez Millán. All rights reserved.",
   },
 
   /* ----------------------------------------------------------------------
@@ -281,7 +312,7 @@ export default {
       },
       {
         label: "Spoken languages",
-        items: ["Spanish (native)", "Catalan (native)", "English (professional)"],
+        items: ["Spanish (native)", "Catalan (native)", "English (C1)"],
       },
     ],
   },
@@ -304,6 +335,11 @@ export default {
         issuer: "Hack The Box",
         name: "HTB Certified Penetration Testing Specialist (CPTS)",
         status: "Candidate",
+      },
+      {
+        issuer: "Cambridge English",
+        name: "C1 Advanced",
+        status: "Certified",
       },
     ],
   },

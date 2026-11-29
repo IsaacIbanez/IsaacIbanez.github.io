@@ -19,3 +19,6 @@ Thumbs.db
 # Local environment
 .env
 .env.*
+
+# Camera originals waiting for `npm run photos` (never published)
+photos-inbox/

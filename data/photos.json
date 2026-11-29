@@ -1,38 +1,69 @@
 [
   {
-    "src": "assets/photos/placeholder-01.svg",
-    "alt": "Placeholder image: layered mountain ridges at dusk",
-    "caption": "Sample frame 01. Replace it with your own photo.",
-    "location": "Location, Country"
+    "src": "assets/photos/img-6729.jpg",
+    "thumb": "assets/photos/img-6729-thumb.webp",
+    "alt": "A wet street crossing at night, lit red and magenta by a traffic light, with a person under a red umbrella walking past in the distance.",
+    "caption": "Red light, rain."
   },
   {
-    "src": "assets/photos/placeholder-02.svg",
-    "alt": "Placeholder image: tall facade with vertical lines against a pale sky",
-    "caption": "Sample frame 02. Portrait orientation.",
-    "location": "Location, Country"
+    "src": "assets/photos/dsc-2856.jpg",
+    "thumb": "assets/photos/dsc-2856-thumb.webp",
+    "alt": "A white swan standing on a wet stone edge beside dark water, its wings half open.",
+    "caption": "Swan drying its wings."
   },
   {
-    "src": "assets/photos/placeholder-03.svg",
-    "alt": "Placeholder image: low sun over a calm sea",
-    "caption": "Sample frame 03. Square crop.",
-    "location": "Location, Country"
+    "src": "assets/photos/dsc-3791.jpg",
+    "thumb": "assets/photos/dsc-3791-thumb.webp",
+    "alt": "Two people, one of them on a bicycle, wait at a crossing at dusk while a tram passes behind them as a blur of light.",
+    "caption": "Waiting for the tram to pass."
   },
   {
-    "src": "assets/photos/placeholder-04.svg",
-    "alt": "Placeholder image: sand dunes with long shadows",
-    "caption": "Sample frame 04. Captions are optional.",
-    "location": "Location, Country"
+    "src": "assets/photos/dsc-9646-01.jpg",
+    "thumb": "assets/photos/dsc-9646-01-thumb.webp",
+    "alt": "The towers of the Sagrada Família against a deep blue sky, framed by dark tree branches.",
+    "caption": "Sagrada Família through the trees.",
+    "location": "Barcelona"
   },
   {
-    "src": "assets/photos/placeholder-05.svg",
-    "alt": "Placeholder image: out-of-focus city lights at night",
-    "caption": "Sample frame 05. Wide 16:9 frame.",
-    "location": "Location, Country"
+    "src": "assets/photos/dsc-2320.jpg",
+    "thumb": "assets/photos/dsc-2320-thumb.webp",
+    "alt": "A small abandoned building at sunset, with a mural of a red-faced figure in a top hat and warm light falling across its wall.",
+    "caption": "Last light on the mural."
   },
   {
-    "src": "assets/photos/placeholder-06.svg",
-    "alt": "Placeholder image: tree trunks fading into fog",
-    "caption": "Sample frame 06.",
-    "location": "Location, Country"
+    "src": "assets/photos/dsc-0450-01.jpg",
+    "thumb": "assets/photos/dsc-0450-01-thumb.webp",
+    "alt": "A narrow old-town street in shadow, strung with coloured bunting, with people walking away from the camera.",
+    "caption": "Bunting over a narrow street."
+  },
+  {
+    "src": "assets/photos/dsc-3575.jpg",
+    "thumb": "assets/photos/dsc-3575-thumb.webp",
+    "alt": "Two people in dark jackets sit side by side on the edge of a wooden deck, looking out over rippled water.",
+    "caption": "By the water."
+  },
+  {
+    "src": "assets/photos/dsc-3451-03.jpg",
+    "thumb": "assets/photos/dsc-3451-03-thumb.webp",
+    "alt": "A stone arch bridge over a river under a grey sky, next to a riverside building covered in graffiti.",
+    "caption": "Bridge and painted walls."
+  },
+  {
+    "src": "assets/photos/dsc-3546.jpg",
+    "thumb": "assets/photos/dsc-3546-thumb.webp",
+    "alt": "A riverside building completely covered in graffiti lettering, seen from across the water.",
+    "caption": "Every wall taken."
+  },
+  {
+    "src": "assets/photos/dsc-0670.jpg",
+    "thumb": "assets/photos/dsc-0670-thumb.webp",
+    "alt": "A cable car crossing a blue sky with scattered clouds above a harbour, with a no-cycling sign in the foreground.",
+    "caption": "Cable car over the harbour."
+  },
+  {
+    "src": "assets/photos/dsc-9674.jpg",
+    "thumb": "assets/photos/dsc-9674-thumb.webp",
+    "alt": "A woman in a long black skirt raises a camera to her face on a sunlit path, with a crowd in the shade behind her.",
+    "caption": "Photographer, photographed."
   }
 ]

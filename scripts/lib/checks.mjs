@@ -137,7 +137,7 @@ export async function prepare({ site, photos, root, includeDrafts = false }) {
     ["data/site.js", JSON.stringify(site)],
     ["data/photos.json", JSON.stringify(photos)],
   ];
-  for (const file of ["README.md", "src/css/main.css", "src/js/main.js", "scripts/lib/render.mjs"]) {
+  for (const file of ["README.md", "src/css/main.css", "src/js/main.js", "src/js/scene.js", "scripts/lib/render.mjs"]) {
     const full = path.join(root, file);
     if (await exists(full)) texts.push([file, await readFile(full, "utf8")]);
   }

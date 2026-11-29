@@ -85,6 +85,7 @@ async function main() {
   const assets = {
     css: await fingerprint(path.join(srcDir, "css", "main.css")),
     js: await fingerprint(path.join(srcDir, "js", "main.js")),
+    scene: await fingerprint(path.join(srcDir, "js", "scene.js")),
   };
   const year = new Date().getFullYear();
   const { markup, sections } = renderPage({ site: content, gallery, assets, year });
@@ -103,7 +104,7 @@ async function main() {
 
   /* 7. Report. */
   const sizes = await Promise.all(
-    ["index.html", "css/main.css", "js/main.js"].map(async (file) => `${file} ${kb((await stat(path.join(outDir, file))).size)}`),
+    ["index.html", "css/main.css", "js/main.js", "js/scene.js"].map(async (file) => `${file} ${kb((await stat(path.join(outDir, file))).size)}`),
   );
   log(`Built dist/ in ${Date.now() - started} ms`);
   log(`  windows  ${sections.join("  ")}`);

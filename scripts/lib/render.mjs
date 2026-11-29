@@ -96,6 +96,22 @@ function statusBar(site, windows) {
 }
 
 /* ==========================================================================
+   3D scene (decorative, drawn by src/js/scene.js)
+   ========================================================================== */
+
+/** A fixed layer behind the page. It stays invisible unless WebGL starts. */
+function scene(site) {
+  if (!site.scene?.enabled) return "";
+  return html`
+<div class="scene" aria-hidden="true" data-scene data-shapes="${JSON.stringify(site.scene.shapes ?? {})}">
+  <canvas class="scene__canvas"></canvas>
+  <div class="scene__hud bbox" data-scene-hud>
+    <p class="scene__label"><span data-scene-name>${(site.person.handle ?? "").toLowerCase()}</span>.pts <span class="scene__count" data-scene-count></span></p>
+  </div>
+</div>`;
+}
+
+/* ==========================================================================
    Hero
    ========================================================================== */
 
@@ -317,10 +333,13 @@ function award(project) {
   return html`<p class="award award--${tone}">${project.award}</p>`;
 }
 
+/** Names the project's 3D formation for scene.js. */
+const stepShape = (project) => (project.shape ? html` data-shape="${project.shape}"` : "");
+
 function featuredProject(project, labels) {
   const figure = FIGURES[project.figure];
   return html`
-<article class="project project--featured bbox${figure ? " project--has-figure" : ""}" id="project-${project.id}" data-reveal>
+<article class="project project--featured bbox${figure ? " project--has-figure" : ""}" id="project-${project.id}"${stepShape(project)} data-reveal>
   ${award(project)}
   <div class="project__main">
     <h3 class="project__name">${project.name}</h3>
@@ -346,7 +365,7 @@ function featuredProject(project, labels) {
 
 function projectCard(project, labels) {
   return html`
-<li class="project-grid__item" data-reveal>
+<li class="project-grid__item"${stepShape(project)} data-reveal>
   <article class="project bbox bbox--quiet" id="project-${project.id}">
     ${award(project)}
     <h3 class="project__name">${project.name}</h3>
@@ -372,11 +391,15 @@ function projects(site) {
       id: "projects",
       title: copy.title,
       layout: "wide",
+      // With the scene on, wide screens give each project a scroll step of
+      // its own (see "Project steps" in main.css).
       body: html`
-      ${featured ? featuredProject(featured, labels) : ""}
-      ${others.length
-        ? html`<ul class="project-grid" data-count="${Math.min(others.length, 3)}">${others.map((item) => projectCard(item, labels))}</ul>`
-        : ""}`,
+      <div class="projects"${raw(site.scene?.enabled ? " data-steps" : "")}>
+        ${featured ? featuredProject(featured, labels) : ""}
+        ${others.length
+          ? html`<ul class="project-grid" data-count="${Math.min(others.length, 3)}">${others.map((item) => projectCard(item, labels))}</ul>`
+          : ""}
+      </div>`,
     }),
   };
 }
@@ -417,7 +440,8 @@ function photography(site, gallery) {
           </figure>
         </li>`;
         })}
-      </ul>`,
+      </ul>
+      ${copy.rights ? html`<p class="gallery__rights">${copy.rights}</p>` : ""}`,
     }),
   };
 }
@@ -614,7 +638,8 @@ ${indexable
 <link rel="stylesheet" href="${FONT_STYLESHEET}">
 <link rel="stylesheet" href="${base}${assets.css}">
 <script>${raw(BOOT_SCRIPT)}</script>
-<script src="${base}${assets.js}" defer></script>`;
+<script src="${base}${assets.js}" defer></script>
+${assets.scene ? html`<script src="${base}${assets.scene}" defer></script>` : ""}`;
 }
 
 /* ==========================================================================
@@ -642,11 +667,12 @@ export function renderPage({ site, gallery, assets, year }) {
   const page = html`<!doctype html>
 <html lang="${site.meta.lang}">
 <head>
-${head(site, { title: site.meta.title, description: site.meta.description, assets })}
+${head(site, { title: site.meta.title, description: site.meta.description, assets: { ...assets, scene: site.scene?.enabled ? assets.scene : null } })}
 <script type="application/ld+json">${jsonLd(site)}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">${site.labels.skipLink}</a>
+${scene(site)}
 ${statusBar(site, windows)}
 <main id="main" tabindex="-1">
 ${hero(site)}
@@ -670,7 +696,7 @@ export function render404({ site, assets }) {
 ${head(site, {
   title: `404 — ${labels.notFoundTitle}`,
   description: labels.notFoundText,
-  assets,
+  assets: { ...assets, scene: null },
   base,
   indexable: false,
 })}

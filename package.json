@@ -2,15 +2,19 @@
   "name": "isaac-ibanez-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal portfolio of Isaac Ibáñez Millán. Static single page generated from one data file, with no runtime or build dependencies.",
+  "description": "Personal portfolio of Isaac Ibáñez Millán. Static single page generated from one data file. The site and its build have no dependencies; only the optional photo preparation script uses one.",
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
-    "preview": "node scripts/dev.mjs --no-watch"
+    "preview": "node scripts/dev.mjs --no-watch",
+    "photos": "node scripts/photos.mjs"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }
