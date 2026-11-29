@@ -93,7 +93,7 @@ Abre `data/site.js`. Cada bloque lleva un comentario que explica sus campos.
 | `projects` | Tarjetas de proyecto. Ver [Proyectos](#proyectos) |
 | `photography` | Título e introducción de la galería |
 | `skills` | Grupos de habilidades, impresos como la salida de `ls` |
-| `certifications` | Certificaciones con emisor y fechas |
+| `certifications` | Certificaciones con emisor y fechas (`start`, `end`) o, sin fechas, un texto de estado (`status`) |
 | `contact` | Texto del pie con estilo de terminal |
 | `labels` | Textos de la interfaz (enlace de salto, botones del visor de fotos, etc.) |
 
@@ -106,8 +106,6 @@ Reglas del archivo:
 
 Pendiente antes de publicar (el build te lo recuerda con avisos):
 
-- Sustituir el enlace de LinkedIn de ejemplo en `links`.
-- Completar los borradores de proyectos, skills y certificaciones (ver siguiente apartado).
 - Cambiar las fotos de muestra por las tuyas.
 - Si cambias nombre o titular, actualizar también `src/assets/og-image.svg` y exportarlo de nuevo a PNG (las instrucciones están dentro del propio SVG).
 
@@ -115,13 +113,11 @@ Pendiente antes de publicar (el build te lo recuerda con avisos):
 
 Cualquier entrada de `projects.items`, `skills.groups`, `certifications.items`, `education.items` o `experience.items` que tenga `draft: true` se queda fuera del sitio publicado.
 
-El repositorio incluye como borrador tres plantillas de proyecto, cinco grupos de skills y una certificación. Para publicarlas:
+Sirve para preparar una entrada sin publicarla todavía:
 
-1. Sustituye los textos de ejemplo por los tuyos.
-2. Borra la línea `draft: true` de esa entrada.
-3. Comprueba el resultado con `npm run dev`.
-
-Para ver cómo quedan las plantillas antes de rellenarlas: `npm run dev -- --drafts`.
+1. Añade la entrada con `draft: true`.
+2. Revísala con `npm run dev -- --drafts`, que incluye los borradores.
+3. Cuando esté lista, borra la línea `draft: true`.
 
 ## Fotografías
 
@@ -253,8 +249,6 @@ Las rutas a CSS, JS e imágenes son relativas, así que el sitio funciona igual 
 
 - [ ] Crear el repositorio en GitHub. Si se llama `IsaacIbanez.github.io`, el sitio se sirve en `https://isaacibanez.github.io/`. Con cualquier otro nombre, en `https://isaacibanez.github.io/<nombre>/`.
 - [ ] Poner en `meta.url` (`data/site.js`) la dirección final, con barra al final.
-- [ ] Sustituir el enlace de LinkedIn de ejemplo en `links`.
-- [ ] Completar los borradores y borrar su `draft: true`.
 - [ ] Ejecutar `npm run check` y resolver errores y avisos.
 - [ ] Revisar el sitio en local con `npm run dev`, también en ancho de móvil.
 - [ ] Subir el código a la rama `main`:
@@ -284,7 +278,7 @@ Fotos:
 
 Proyectos:
 
-- [ ] Añadir un objeto a `projects.items` en `data/site.js` con `id`, `name` y `summary`, o rellenar una de las plantillas en borrador.
+- [ ] Añadir un objeto a `projects.items` en `data/site.js` con `id`, `name` y `summary`.
 - [ ] Añadir los campos opcionales que apliquen: `context`, `team`, `stack`, `repo`, `award`, `benchmark`.
 - [ ] Para destacarlo, poner `featured: true` y quitárselo al que lo tuviera. Solo se destaca uno.
 - [ ] Ordenar la lista: se muestran en el orden del archivo, con el destacado siempre primero.

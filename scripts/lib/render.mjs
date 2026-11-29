@@ -480,7 +480,11 @@ function certifications(site) {
       body: copy.items.map(
         (item) => html`
       <article class="entry" data-reveal>
-        <p class="entry__period">${period(item.start, item.end, site)}</p>
+        ${item.start
+          ? html`<p class="entry__period">${period(item.start, item.end, site)}</p>`
+          : item.status
+            ? html`<p class="entry__period">${item.status}</p>`
+            : ""}
         <h3 class="entry__title">${item.name}</h3>
         <p class="entry__org">${item.issuer}</p>
       </article>`,

@@ -64,10 +64,8 @@ export default {
     {
       id: "linkedin",
       label: "LinkedIn",
-      // TODO: replace with the real profile URL. The build warns while this
-      // placeholder is in place.
-      url: "https://www.linkedin.com/in/your-handle",
-      display: "linkedin.com/in/your-handle",
+      url: "https://www.linkedin.com/in/isaac-ib%C3%A1%C3%B1ez-mill%C3%A1n-00513533a/",
+      display: "linkedin.com/in/isaac-ibáñez-millán",
     },
     {
       id: "email",
@@ -101,7 +99,7 @@ export default {
     nav: "about",
     title: "About",
     paragraphs: [
-      "I am a Computer Engineering student at the Universitat de Lleida. My focus is cybersecurity, with a clear lean towards offensive security, and I am currently a Hack The Box CDSA and CPTS candidate.",
+      "I am a Computer Engineering student at the Universitat de Lleida. My focus is cybersecurity, with a clear lean towards offensive security. I am a Hack The Box Certified Defensive Security Analyst (CDSA) and a CPTS candidate.",
       "I like building fast tools, mostly in Go and Python: small programs that do one job and do it quickly. I am also active in hackathons, which is where Rodi Vision and SeeSay were built.",
       "Away from the keyboard I take photographs. A few of them are [further down this page](#photography).",
     ],
@@ -138,7 +136,7 @@ export default {
     title: "Experience",
     items: [
       {
-        role: "Software Developer",
+        role: "Software Developer Intern",
         org: "Agrotecnio",
         location: "Lleida",
         start: "2026-12",
@@ -183,7 +181,7 @@ export default {
         highlights: [
           {
             term: "Tread depth",
-            text: "Measures tire tread depth by reusing the iPhone Face ID sensor (3D dot projection) instead of the usual reference coin.",
+            text: "Reads tire sidewall codes and measures tread depth by reusing the iPhone Face ID sensor (3D dot projection) instead of the usual reference coin.",
           },
           {
             term: "360° damage reports",
@@ -200,52 +198,44 @@ export default {
         figure: "tread-scan",
       },
 
-      // ------------------------------------------------------------------
-      // TEMPLATES. The three entries below are drafts: fill them with your
-      // own text and delete the `draft: true` line to publish each one.
-      // Drafts are left out of the built site (preview them with
-      // `npm run dev -- --drafts`).
-      // ------------------------------------------------------------------
       {
-        // Plain card: context line, summary, team, stack and repository.
-        draft: true,
-        id: "project-two",
-        name: "Project name",
-        context: "Where it was built: event, course or client.",
+        id: "seesay",
+        name: "SeeSay",
+        context: "LauzHack 2026 at EPFL, Lausanne. 24-hour hackathon, team of four.",
         summary:
-          "Two or three sentences. What it does, how it works and what your part was.",
-        team: ["Teammate", "Teammate", "You"],
-        stack: ["Tech", "Tech", "Tech"],
-        repo: "https://github.com/IsaacIbanez/repository",
+          "An assistant that makes physical documents interactive. It scans the page with OCR, follows where your finger points in real time and explains that clause with Claude Haiku. A concurrent Go backend orchestrates capture, reading and explanation. Built against challenges from IMC, Logitech and AXA.",
+        stack: ["Go", "OCR", "Claude Haiku", "Concurrency", "Accessibility"],
+        repo: "https://github.com/IsaacIbanez/seesay",
       },
       {
-        // Card with a before/after comparison. `value` is a number in `unit`;
-        // the bars are drawn to scale. `approx: true` prefixes the value with "~".
-        draft: true,
-        id: "project-three",
-        name: "Project name",
-        summary: "Two or three sentences about the project.",
+        id: "gopincracker",
+        name: "gopincracker",
+        context: "Built while working through the Hack The Box Brute Force Attacks module.",
+        summary:
+          "Concurrent Go CLI that stress-tests and brute-forces 4-digit PIN authentication endpoints. It takes the target as an argument, evaluates every response in real time to spot the successful token, and handles rate limits gracefully.",
+        // `value` is a number in `unit`; the bars are drawn to scale.
+        // `approx: true` prefixes the value with "~".
         benchmark: {
-          caption: "Same job, before and after",
+          caption: "Same PIN space, reference script vs gopincracker",
           unit: "s",
           rows: [
-            { label: "Before", value: 100 },
-            { label: "After", value: 10, approx: true },
+            { label: "Python", value: 640 },
+            { label: "Go", value: 16, approx: true },
           ],
-          note: "~10× faster",
+          note: "~40× faster with goroutines and channels",
         },
-        stack: ["Tech", "Tech"],
-        repo: "https://github.com/IsaacIbanez/repository",
+        stack: ["Go", "Goroutines", "HTTP", "CLI"],
+        repo: "https://github.com/IsaacIbanez/gopincracker",
       },
       {
-        // Card with a secondary award pill and no repository link.
-        draft: true,
-        id: "project-four",
-        name: "Project name",
-        award: "Award or mention",
+        id: "nerdle-solver",
+        name: "AI Nerdle Solver",
+        award: "Special Mention — Universitat de Lleida",
         awardTone: "secondary",
-        summary: "Two or three sentences about the project.",
-        stack: ["Tech", "Tech"],
+        summary:
+          "Solver for the daily Nerdle game, written in Python. It uses information theory and entropy-based heuristics to read the feedback and narrow the solution space in as few attempts as possible, backed by tests and benchmarks across thousands of valid equations.",
+        stack: ["Python", "Heuristic Search", "Information Theory", "CLI"],
+        repo: "https://github.com/IsaacIbanez/AI_Nerdle_Solver",
       },
     ],
   },
@@ -263,31 +253,47 @@ export default {
 
   /* ----------------------------------------------------------------------
    * Skills
-   * One row per group, printed like `ls` output. Fill `items` and delete
-   * `draft: true`. Groups without items are skipped; if every group is
-   * skipped the whole section (and its status bar window) disappears.
+   * One row per group, printed like `ls` output. Groups without items (or
+   * with `draft: true`) are skipped; if every group is skipped the whole
+   * section (and its status bar window) disappears.
    * -------------------------------------------------------------------- */
   skills: {
     nav: "skills",
     title: "Skills",
     groups: [
-      { draft: true, label: "Languages", items: ["First", "Second", "Third", "Fourth", "Fifth"] },
-      { draft: true, label: "Tools", items: ["First", "Second", "Third"] },
-      { draft: true, label: "Systems", items: ["First", "Second", "Third"] },
-      { draft: true, label: "Security", items: ["First", "Second", "Third", "Fourth"] },
-      { draft: true, label: "Spoken languages", items: ["First (level)", "Second (level)"] },
+      { label: "Languages", items: ["Go", "Python", "C", "C++", "Java", "Bash", "Assembly", "SQL", "Lua"] },
+      { label: "Tools", items: ["Neovim", "JetBrains IDEs", "VS Code", "Git", "GitHub"] },
+      { label: "Systems", items: ["Linux (Arch, Artix, Debian)", "Wayland/X11", "Raspberry Pi", "Tailscale"] },
+      {
+        label: "Security",
+        items: ["Nmap", "Metasploit", "Impacket", "Burp Suite", "Wireshark", "Hashcat", "John the Ripper"],
+      },
+      {
+        label: "Spoken languages",
+        items: ["Spanish (native)", "Catalan (native)", "English (professional)"],
+      },
     ],
   },
 
   /* ----------------------------------------------------------------------
    * Certifications
-   * Same date rules as everywhere else. Fill and delete `draft: true`.
+   * Each entry shows either a date range (`start` and `end`, same rules as
+   * everywhere else) or, when there is no `start`, the `status` text.
    * -------------------------------------------------------------------- */
   certifications: {
     nav: "certs",
     title: "Certifications",
     items: [
-      { draft: true, issuer: "Issuer", name: "Certification name", start: "2025", end: null },
+      {
+        issuer: "Hack The Box",
+        name: "HTB Certified Defensive Security Analyst (CDSA)",
+        status: "Certified",
+      },
+      {
+        issuer: "Hack The Box",
+        name: "HTB Certified Penetration Testing Specialist (CPTS)",
+        status: "Candidate",
+      },
     ],
   },
 
