@@ -1,0 +1,38 @@
+[
+  {
+    "src": "assets/photos/placeholder-01.svg",
+    "alt": "Placeholder image: layered mountain ridges at dusk",
+    "caption": "Sample frame 01. Replace it with your own photo.",
+    "location": "Location, Country"
+  },
+  {
+    "src": "assets/photos/placeholder-02.svg",
+    "alt": "Placeholder image: tall facade with vertical lines against a pale sky",
+    "caption": "Sample frame 02. Portrait orientation.",
+    "location": "Location, Country"
+  },
+  {
+    "src": "assets/photos/placeholder-03.svg",
+    "alt": "Placeholder image: low sun over a calm sea",
+    "caption": "Sample frame 03. Square crop.",
+    "location": "Location, Country"
+  },
+  {
+    "src": "assets/photos/placeholder-04.svg",
+    "alt": "Placeholder image: sand dunes with long shadows",
+    "caption": "Sample frame 04. Captions are optional.",
+    "location": "Location, Country"
+  },
+  {
+    "src": "assets/photos/placeholder-05.svg",
+    "alt": "Placeholder image: out-of-focus city lights at night",
+    "caption": "Sample frame 05. Wide 16:9 frame.",
+    "location": "Location, Country"
+  },
+  {
+    "src": "assets/photos/placeholder-06.svg",
+    "alt": "Placeholder image: tree trunks fading into fog",
+    "caption": "Sample frame 06.",
+    "location": "Location, Country"
+  }
+]

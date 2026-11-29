@@ -1,0 +1,8 @@
+# Keeps the GitHub Actions used by the deploy workflow up to date.
+# The site itself has no dependencies to track.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

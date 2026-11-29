@@ -1,0 +1,8 @@
+# Custom domain (optional).
+#
+# To serve the site from your own domain, add it on its own line below
+# (for example: isaacibanez.dev) and configure the DNS records as explained
+# in the README. Lines starting with "#" are ignored: the build only copies
+# this file to dist/ when it contains a real domain.
+#
+# isaacibanez.dev
