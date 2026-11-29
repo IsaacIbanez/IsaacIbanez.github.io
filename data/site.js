@@ -192,7 +192,12 @@ export default {
             text: "Everything the inspection finds is exported as JSON.",
           },
         ],
-        team: ["Nil March", "Didac Heredia", "Isaac Ibáñez"],
+        // A member is a plain name or { name, url } to link a profile.
+        team: [
+          { name: "Nil March", url: "https://github.com/nmrch" },
+          { name: "Didac Heredia", url: "https://github.com/DidacDEV" },
+          "Isaac Ibáñez",
+        ],
         stack: ["Python", "FastAPI", "React", "VGGT", "Gemini API", "iPhone Face ID"],
         repo: "https://github.com/IsaacIbanez/rodi-vision",
         figure: "tread-scan",
@@ -201,9 +206,15 @@ export default {
       {
         id: "seesay",
         name: "SeeSay",
-        context: "LauzHack 2026 at EPFL, Lausanne. 24-hour hackathon, team of four.",
+        context: "LauzHack 2026 at EPFL, Lausanne. 24-hour hackathon.",
         summary:
           "An assistant that makes physical documents interactive. It scans the page with OCR, follows where your finger points in real time and explains that clause with Claude Haiku. A concurrent Go backend orchestrates capture, reading and explanation. Built against challenges from IMC, Logitech and AXA.",
+        team: [
+          { name: "Didac Heredia", url: "https://github.com/DidacDEV" },
+          { name: "Nil March", url: "https://github.com/nmrch" },
+          { name: "Pau Espinet", url: "https://github.com/Pau-Espinet" },
+          "Isaac Ibáñez",
+        ],
         stack: ["Go", "OCR", "Claude Haiku", "Concurrency", "Accessibility"],
         repo: "https://github.com/IsaacIbanez/seesay",
       },

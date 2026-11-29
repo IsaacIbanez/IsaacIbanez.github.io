@@ -164,7 +164,7 @@ Cada proyecto es un objeto dentro de `projects.items`. El primero que tenga `fea
 | `awardTone` | No | `"primary"` (relleno, por defecto) o `"secondary"` (contorno ámbar) |
 | `context` | No | Línea de contexto bajo el nombre |
 | `highlights` | No | Lista de `{ term, text }`. Solo en la tarjeta destacada |
-| `team` | No | Lista de nombres |
+| `team` | No | Lista de miembros: un nombre, o `{ name, url }` para enlazar su perfil |
 | `stack` | No | Lista de tecnologías |
 | `repo` | No | URL del repositorio. Sin ella, la tarjeta no muestra enlace |
 | `benchmark` | No | Comparativa antes y después con barras a escala |

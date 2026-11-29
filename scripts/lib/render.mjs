@@ -289,10 +289,19 @@ function benchmark(data) {
 </figure>`;
 }
 
+/** "Ann, Bob, Cy". A member is a plain name or { name, url } to link a profile. */
+function teamList(team) {
+  return team.map((member, index) => {
+    const { name, url } = typeof member === "string" ? { name: member } : member;
+    const who = url ? html`<a href="${url}" rel="noopener noreferrer">${name}</a>` : name;
+    return html`${index ? ", " : ""}${who}`;
+  });
+}
+
 function projectMeta(project, labels) {
   return html`
 <dl class="project__meta">
-  ${project.team?.length ? html`<div><dt>${labels.team}</dt><dd>${project.team.join(", ")}</dd></div>` : ""}
+  ${project.team?.length ? html`<div><dt>${labels.team}</dt><dd>${teamList(project.team)}</dd></div>` : ""}
   ${project.stack?.length
     ? html`<div><dt>${labels.stack}</dt><dd><ul class="tags">${project.stack.map((tech) => html`<li>${tech}</li>`)}</ul></dd></div>`
     : ""}
