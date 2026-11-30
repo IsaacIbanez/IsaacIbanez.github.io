@@ -264,7 +264,7 @@ Accesibilidad:
 - Los prompts decorativos se ocultan a los lectores de pantalla; el contenido que anuncian no.
 - Contraste AA o superior en todas las combinaciones de texto y fondo.
 - `prefers-reduced-motion`: sin tecleo, sin entradas animadas, sin parpadeo del cursor y sin desplazamiento suave. La escena 3D se queda quieta: cambia de forma sin animación y no gira.
-- La escena 3D es decorativa: está oculta a los lectores de pantalla, no recibe el foco ni el puntero, y sin WebGL simplemente no aparece.
+- La escena 3D es decorativa: está oculta a los lectores de pantalla, no recibe el foco ni intercepta clics (reacciona al ratón al pasar por encima, pero nada más), y sin WebGL simplemente no aparece.
 - Visor de fotos sobre `<dialog>` nativo: foco atrapado, cierre con Esc y retorno del foco.
 - Hoja de impresión y soporte básico de `forced-colors`.
 

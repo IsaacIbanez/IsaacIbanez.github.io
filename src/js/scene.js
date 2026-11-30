@@ -9,7 +9,7 @@
  *   1. Formations   the shapes, as lists of points
  *   2. Renderer     one draw call of round points
  *   3. Placement    where the cloud sits for each section and screen size
- *   4. Loop         morph, slow turn, scan line, pointer parallax
+ *   4. Loop         morph, gentle sway, scan line, hover
  *
  * The section-to-shape map comes from `scene.shapes` in data/site.js (it
  * reaches this file through the data-shapes attribute). Inside a section,
@@ -565,6 +565,8 @@
     uniform mat3 uRotation;
     uniform vec2 uCentre;
     uniform vec2 uScale;
+    uniform vec2 uPointer;
+    uniform float uHover;
     uniform float uSize;
     uniform float uScan;
     uniform float uAlpha;
@@ -574,8 +576,13 @@
     void main() {
       vec3 p = uRotation * aPosition;
       float perspective = 3.4 / (3.4 - p.z);
-      gl_Position = vec4(uCentre + p.xy * uScale * perspective, 0.0, 1.0);
-      vScan = smoothstep(0.13, 0.0, abs(p.y - uScan));
+      vec2 pos = uCentre + p.xy * uScale * perspective;
+      // Hover: the dots near the pointer step aside and light up.
+      vec2 away = (pos - uPointer) / uScale;
+      float push = uHover * (1.0 - smoothstep(0.0, 0.5, length(away)));
+      pos += normalize(away + vec2(0.0001)) * push * (0.12 + 0.16 * aSeed) * uScale;
+      gl_Position = vec4(pos, 0.0, 1.0);
+      vScan = max(smoothstep(0.13, 0.0, abs(p.y - uScan)), push);
       vAlpha = uAlpha * (0.3 + 0.7 * smoothstep(-1.0, 1.0, p.z)) * (0.7 + 0.3 * aSeed);
       gl_PointSize = uSize * perspective * (0.75 + 0.5 * aSeed + 0.8 * vScan);
     }`;
@@ -631,7 +638,7 @@
     gl.useProgram(program);
 
     uniforms = {};
-    for (const name of ["uRotation", "uCentre", "uScale", "uSize", "uScan", "uAlpha", "uColour", "uHot"]) {
+    for (const name of ["uRotation", "uCentre", "uScale", "uPointer", "uHover", "uSize", "uScan", "uAlpha", "uColour", "uHot"]) {
       uniforms[name] = gl.getUniformLocation(program, name);
     }
 
@@ -758,8 +765,10 @@
   let place = { x: 0.8, y: 0.46, radius: 200, alpha: 0 };
   let goal = place;
   let morphUntil = 0;
-  let pointerX = 0;
-  let pointerY = 0;
+  let mouseX = 0;
+  let mouseY = 0;
+  let mouseInside = false;
+  let hover = 0;
   let tiltX = 0;
   let tiltY = 0;
   let scrolled = true;
@@ -830,14 +839,23 @@
         radius: place.radius + (goal.radius - place.radius) * ease,
         alpha: place.alpha + (goal.alpha - place.alpha) * ease,
       };
-      tiltX += (pointerX - tiltX) * ease;
-      tiltY += (pointerY - tiltY) * ease;
+      // Hover: with the mouse over the cloud it wakes up and turns to
+      // follow the pointer. Away from it, it settles back.
+      const dx = mouseX - place.x * width;
+      const dy = mouseY - place.y * height;
+      const over = mouseInside && place.alpha > 0.1 && Math.hypot(dx, dy) < place.radius * 1.15;
+      const clamp = (value) => Math.max(-1, Math.min(1, value / place.radius));
+      hover += ((over ? 1 : 0) - hover) * (1 - Math.exp(-dt * 7));
+      tiltX += ((over ? clamp(dx) : 0) - tiltX) * ease;
+      tiltY += ((over ? clamp(dy) : 0) - tiltY) * ease;
     }
 
-    // A slow swing rather than a full turn: the monogram must never be
-    // shown from behind, where it would read backwards.
-    const yaw = still ? -0.32 : Math.sin(clock * 0.32) * 0.5 - 0.1 + tiltX * 0.35;
-    const pitch = still ? 0.12 : 0.12 + Math.sin(clock * 0.21) * 0.07 + tiltY * 0.25;
+    // At rest the cloud barely sways. It never makes a full turn: the
+    // monogram must not be shown from behind, where it would read backwards.
+    const yaw = still ? -0.32 : Math.sin(clock * 0.32) * 0.12 - 0.1 + tiltX * 0.5;
+    const pitch = still ? 0.12 : 0.12 + Math.sin(clock * 0.21) * 0.04 + tiltY * 0.32;
+    const awake = still ? 0 : hover;
+    const radius = place.radius * (1 + 0.05 * awake);
     // The scan plane crosses the cloud, rests, and crosses again.
     const sweep = (clock % 5.5) / 3.2;
     const scan = still || sweep > 1 ? 9 : 1.25 - sweep * 2.5;
@@ -846,10 +864,13 @@
     if (place.alpha > 0.004) {
       gl.uniformMatrix3fv(uniforms.uRotation, false, rotation(yaw, pitch));
       gl.uniform2f(uniforms.uCentre, place.x * 2 - 1, 1 - place.y * 2);
-      gl.uniform2f(uniforms.uScale, (place.radius / width) * 2, (place.radius / height) * 2);
+      gl.uniform2f(uniforms.uScale, (radius / width) * 2, (radius / height) * 2);
+      gl.uniform2f(uniforms.uPointer, (mouseX / width) * 2 - 1, 1 - (mouseY / height) * 2);
+      gl.uniform1f(uniforms.uHover, awake);
       gl.uniform1f(uniforms.uSize, Math.max(1.5, Math.min(3.4, place.radius * 0.0115)) * ratio);
       gl.uniform1f(uniforms.uScan, scan);
-      gl.uniform1f(uniforms.uAlpha, place.alpha);
+      // A dim background cloud brightens a little while it is hovered.
+      gl.uniform1f(uniforms.uAlpha, Math.min(1, place.alpha + 0.3 * awake));
       gl.drawArrays(gl.POINTS, 0, COUNT);
     }
 
@@ -903,9 +924,14 @@
 
   window.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse") return;
-    pointerX = (event.clientX / width) * 2 - 1;
-    pointerY = (event.clientY / height) * 2 - 1;
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+    mouseInside = true;
   }, { passive: true });
+
+  document.documentElement.addEventListener("pointerleave", () => {
+    mouseInside = false;
+  });
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) running = false;
