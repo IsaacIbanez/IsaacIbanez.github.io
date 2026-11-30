@@ -169,15 +169,19 @@
   }
 
   const FORMATIONS = {
-    /** The monogram: an extruded I and V, drawn as a hollow shell. */
+    /**
+     * The monogram: an extruded I and V, drawn as a hollow shell. The two
+     * letters are joined: the top of the V runs left into the top serif of
+     * the I, and its right arm stops short by about the length it gained.
+     */
     iv() {
       const p = [];
       const strokes = [
-        [-0.6, 0.65, -0.6, -0.65], // I, stem
-        [-0.86, 0.65, -0.34, 0.65], // I, top serif
-        [-0.86, -0.65, -0.34, -0.65], // I, bottom serif
-        [-0.06, 0.65, 0.4, -0.62], // V, left arm
-        [0.86, 0.65, 0.4, -0.62], // V, right arm
+        [-0.56, 0.65, -0.56, -0.65], // I, stem
+        [-0.82, 0.65, 0.1, 0.65], // I, top serif, carried on to the V
+        [-0.9, -0.65, -0.22, -0.65], // I, bottom serif, the longer one
+        [0.1, 0.65, 0.56, -0.62], // V, left arm
+        [0.882, 0.269, 0.56, -0.62], // V, right arm, cut short
       ];
       const half = 0.105;
       const step = 0.03;
