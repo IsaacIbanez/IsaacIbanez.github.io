@@ -17,7 +17,7 @@
   <rect width="1200" height="630" fill="url(#grid)" mask="url(#mask)"/>
   <g font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace">
     <text x="80" y="150" font-size="30" font-weight="500">
-      <tspan fill="#2de1c2">iv@htb</tspan><tspan fill="#8f9bab">:</tspan><tspan fill="#ffb454">~</tspan><tspan fill="#8f9bab">$</tspan><tspan fill="#f1f4f8"> whoami</tspan>
+      <tspan fill="#2de1c2">iv@arch</tspan><tspan fill="#8f9bab">:</tspan><tspan fill="#ffb454">~</tspan><tspan fill="#8f9bab">$</tspan><tspan fill="#f1f4f8"> whoami</tspan>
     </text>
     <text x="76" y="270" font-size="112" font-weight="800" letter-spacing="-5" fill="#f1f4f8">Isaac</text>
     <text x="76" y="380" font-size="112" font-weight="800" letter-spacing="-5" fill="#f1f4f8">Ibáñez Millán</text>

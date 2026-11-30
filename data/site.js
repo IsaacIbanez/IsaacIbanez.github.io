@@ -44,8 +44,8 @@ export default {
     headline: ["Computer Engineering Student", "Cybersecurity"],
     // Handle. It is the user of the shell prompt and the monogram of the 3D scene.
     handle: "IV",
-    // The shell prompt used across the page: iv@htb:~$
-    prompt: { user: "iv", host: "htb" },
+    // The shell prompt used across the page: iv@arch:~$
+    prompt: { user: "iv", host: "arch" },
     // Shown in the status bar as a live local clock.
     city: "Lleida",
     timezone: "Europe/Madrid",

@@ -90,7 +90,7 @@ Abre `data/site.js`. Cada bloque lleva un comentario que explica sus campos.
 | Bloque | Contenido |
 | --- | --- |
 | `meta` | URL pública, título, descripción, idioma y política de seguridad |
-| `person` | Nombre, titular, alias (`IV`), prompt (`iv@htb`), ciudad y zona horaria del reloj |
+| `person` | Nombre, titular, alias (`IV`), prompt (`iv@arch`), ciudad y zona horaria del reloj |
 | `scene` | Escena 3D: activarla o no, y qué forma muestra cada sección. Ver [Escena 3D](#escena-3d) |
 | `links` | GitHub, LinkedIn y email. Se usan en el hero y en el pie |
 | `hero` | Texto de presentación y comandos que se "teclean" |

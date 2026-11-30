@@ -42,7 +42,7 @@ function period(start, end, site) {
   return html`${from} &ndash; ${to}`;
 }
 
-/** The shell prompt: isaac@htb:~$ */
+/** The shell prompt: iv@arch:~$ */
 function ps1(site) {
   const { user, host } = site.person.prompt;
   return html`<span class="ps1"><span class="ps1__who">${user}@${host}</span><span class="ps1__sep">:</span><span class="ps1__path">~</span><span class="ps1__sym">$</span></span>`;
